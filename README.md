@@ -113,9 +113,11 @@ The core comes first, then the module system, then the modules one by one:
 Prerequisites: Node.js 22 or later, and pnpm, enabled through Corepack (`corepack enable`) or installed on its own. The pnpm version is pinned in `package.json`.
 
 ```sh
-pnpm install                          # install dependencies
-pnpm exec playwright install chromium # download the browser for end-to-end tests
+pnpm install        # install dependencies
+pnpm test:e2e:setup # download Chromium and its system libraries for end-to-end tests
 ```
+
+`pnpm test:e2e:setup` installs system packages with the system package manager, so it needs root or sudo.
 
 Run the app:
 
