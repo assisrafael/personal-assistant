@@ -108,6 +108,33 @@ The core comes first, then the module system, then the modules one by one:
 | Database | SQLite through [Drizzle ORM](https://orm.drizzle.team) | One file, no database server, typed queries and migrations |
 | Tests | [Vitest](https://vitest.dev) for unit and integration, [Playwright](https://playwright.dev) for end-to-end | Fast feedback, plus real-browser checks of every feature |
 
+## Development
+
+Prerequisites: Node.js 22 or later, and pnpm, enabled through Corepack (`corepack enable`) or installed on its own. The pnpm version is pinned in `package.json`.
+
+```sh
+pnpm install                          # install dependencies
+pnpm exec playwright install chromium # download the browser for end-to-end tests
+```
+
+Run the app:
+
+```sh
+pnpm dev                 # start on http://localhost:3000 and reload on change
+pnpm build && pnpm start # compile to dist/ and run the compiled server
+```
+
+Both listen on port 3000 by default; set `PORT` to use another one, for example `PORT=8080 pnpm start`.
+
+Test:
+
+```sh
+pnpm test      # unit and integration tests, then end-to-end tests
+pnpm test:unit # Vitest only: src/**/*.test.ts(x) and test/**/*.test.ts(x)
+pnpm test:e2e  # Playwright only, in Chromium; starts the app on port 3100 itself
+pnpm typecheck # type-check without emitting
+```
+
 ## Built by a factory
 
 This app is built by an [agentic software factory](https://github.com/assisrafael/claude-code-agentic-software-factory-plugin): each roadmap step is a job that the factory plans, implements, tests and delivers as a pull request for human review.
